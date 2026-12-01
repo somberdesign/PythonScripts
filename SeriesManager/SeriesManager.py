@@ -9,6 +9,9 @@ FONT_LABEL = ("Helvetica", 10, "bold")
 KEY_LISTBOX_ACTIVETITLES = "__ACTIVETITLES__"
 KEY_LISTBOX_INACTIVETITLES = "__INACTIVETITLES__"
 KEY_DISPLAYTEXT = "__DISPLAYTEXT__"
+KEY_ADD_TITLE = "__ADDITEM_TITLE__"
+KEY_ADD_IS_MOVIE = "__ADDITEM_IS_MOVIE__"
+KEY_ADD_MULTIPLIER = "__ADDITEM_MULTIPLIER__"
 LASTVIEWEDDATE_DISPLAY_COLUMN_WIDTH = 10
 MAX_MULTIPLIER_SLIDER_VALUE = 500
 MIN_DAYS_BETWEEN_MOVIE_SELECTION = 5 # don't consider movies unless the last one was viewed at least this many days ago
@@ -66,10 +69,10 @@ def GetDisplayText(oData):
 
 def get_add_item_window():
 	txtDisplay = sg.Text("", key=KEY_DISPLAYTEXT, font=("Courier New", 10), size=(50,1), text_color="red")
-	sldMultiplier = sg.Slider(range=(1, MAX_MULTIPLIER_SLIDER_VALUE), default_value=10, orientation="horizontal", size=(50, 20))
+	sldMultiplier = sg.Slider(range=(1, MAX_MULTIPLIER_SLIDER_VALUE), default_value=10, orientation="horizontal", size=(50, 20), key=KEY_ADD_MULTIPLIER)
 	lblMultiplier = sg.Text("\nMultiplier", font=FONT_LABEL, size=(12,2))
-	inputText = sg.InputText()
-	cbMovie = sg.Checkbox("Movie", default=False)
+	inputText = sg.InputText(key=KEY_ADD_TITLE)
+	cbMovie = sg.Checkbox("Movie", default=False, key=KEY_ADD_IS_MOVIE)
 
 	lblTitle = sg.Text	 ("Series Name", font=FONT_LABEL, size=(12,1))
 	
@@ -156,9 +159,9 @@ def perform_add_series(oData):
 		addEvent, addValues = addWindow.Read()
 
 		if addEvent == "Ok":
-			title = addValues[0]
-			multiplier = addValues[1] / 10
-			is_movie = addValues[2]
+			title = addValues[KEY_ADD_TITLE]
+			multiplier = addValues[KEY_ADD_MULTIPLIER] / 10
+			is_movie = addValues[KEY_ADD_IS_MOVIE]
 			seriesExists = oData.SeriesExists(title)
 			if seriesExists == True:
 				addWindow[KEY_DISPLAYTEXT]("That series already exists")

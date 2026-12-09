@@ -20,8 +20,8 @@ def convert_to_4x6(input_pdf, output_pdf, padding_pt=6, auto_rotate=True):
         bbox = pymupdf.Rect()
         for block in page.get_text("blocks"):
             bbox |= pymupdf.Rect(block[:4])
-        for img in page.get_images(full=True):
-            bbox |= page.get_image_bbox(img)
+        for img in page.get_image_info():
+            bbox |= pymupdf.Rect(img["bbox"])
         for drawing in page.get_drawings():
             bbox |= drawing["rect"]
 

@@ -102,7 +102,7 @@ def GetDisplayWindow():
 	if global_include_movies['is_display_movies']:
 		header_display_content = f'Displaying {text_content.count(chr(10))} items'
 	else:
-		header_display_content = f'Displaying {text_content.count(chr(10))} items\nexcluding movies until {global_include_movies['next_date_todisplay']:%Y-%m-%d}'
+		header_display_content = f'Displaying {text_content.count(chr(10))} items\nexcluding movies until {global_include_movies["next_date_todisplay"]:%Y-%m-%d}'
 	header_display = sg.Text(header_display_content)
 
 

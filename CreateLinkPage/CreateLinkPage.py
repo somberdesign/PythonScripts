@@ -1,6 +1,8 @@
 from sys import argv, path
 from os.path import abspath, dirname, join, realpath, isfile
 
+from networkx import display
+
 path.append(abspath(join(dirname(__file__), '..'))) # add parent directory to path so we can import CommonFunctions
 from CommonFunctions import StringToInt # in PythonScripts root directory
 
@@ -51,6 +53,11 @@ def check_paths() -> bool:
 def create_link_page(link_page_path:str, search_args:list[str], background_image:str, search_type:str='dvd') -> bool:
 
 	def get_comic_book_content():
+		"""
+			0. Link Text
+			1. Link URL
+			2. Optional: Link Image URL
+		"""
 		comic_book_search_args = remove_months_from_list(search_args)
 		items = [
 			['CGC Grading Scales','file:///H:/Cached/CGC_Grading_Scales_CGC.pdf'],
@@ -58,10 +65,19 @@ def create_link_page(link_page_path:str, search_args:list[str], background_image
 			['Crease Defects','file:///H:/Cached/CGC_Crease_Defect_Guide.pdf'],
 			['Google Large Image Search', f'https://www.google.com/search?q=comic%20book%20{"%20".join(comic_book_search_args)}+-site%3Aebay.com&tbm=isch'],
 			['Grading Cheat Sheet','file:///H:/Cached/The_Ultimate_Comic_Book_Grading_Cheat_Sheet_Imgur.pdf'],
-			['Grand Comics Database', f'https://www.comics.org/searchNew/?q={"%20".join(comic_book_search_args)}']
+			['Grand Comics Database', f'https://www.comics.org/searchNew/?q={"%20".join(comic_book_search_args)}', f'file:///H:/Cached/Images/gcd_logo.webp']
 		]
 		for cache_item in items:
-			f.write(f'<a href="{cache_item[1]}" target="_cb_cached_{cache_item[0].lower().replace(" ","_")}">{cache_item[0]}</a><br />\n')
+			if len(cache_item) > 2 and cache_item[2]:
+				output_html = f'''
+					<div class="side-by-side-container">
+						<div class="side-by-side-box"><img class="down-7" src="{cache_item[2]}" alt="{cache_item[0]}" width="25" /></div>
+						<div class="side-by-side-box"><a href="{cache_item[1]}" target="_cb_comicsorg_{"_".join(search_args)}">{cache_item[0]}</a><br />\n</div>
+					</div>
+				'''
+				f.write(output_html)
+			else:
+				f.write(f'<a href="{cache_item[1]}" target="_cb_cached_{cache_item[0].lower().replace(" ","_")}">{cache_item[0]}</a><br />\n')
 
 	def get_dvd_content():
 		f.write(f'<a href="https://www.imdb.com/find?ref_=nv_sr_fn&q={"%20".join(strip_season_designation(search_args))}&s=all" target="_dvd_imdb_{"_".join(search_args)}" class="primaryLink">IMDb</a><br />\n')
@@ -74,6 +90,7 @@ def create_link_page(link_page_path:str, search_args:list[str], background_image
 		f.write(f'<a href="https://www.metacritic.com/search/{"%20".join(strip_season_designation(search_args))}/" target="_dvd_metacritic_{"_".join(search_args)}">Metacritic</a><br />\n')
 		f.write(f'<a href="https://www.themoviedb.org/search?query={"%20".join(strip_season_designation(search_args))}" target="_dvd_themoviedb_{"_".join(search_args)}">The Movie Database</a><br />\n')
 		f.write(f'<a href="https://en.wikipedia.org/wiki/Special:Search/{"%20".join(strip_season_designation(search_args))}" target="_dvd_wikipedia_{"_".join(search_args)}">Wikipedia</a><br />\n')
+		f.write(f'<a href="https://www.vinted.com/catalog?search_text={"%20".join(strip_season_designation(search_args))}%20dvd&order=price_low_to_high" target="_dvd_vinted_{"_".join(search_args)}">Vinted</a><br />\n')
 
 	def get_compactdisc_content():
 		f.write(f'<a href="https://www.allmusic.com/search/all/{"%20".join(search_args)}" target="_cd_allmusic_{"_".join(search_args)}" class="primaryLink">AllMusic</a><br />\n')
@@ -82,7 +99,7 @@ def create_link_page(link_page_path:str, search_args:list[str], background_image
 		f.write(f'<a href="https://www.ebay.com/sch/i.html?_fsrp=1&_from=R40&_nkw={"%20".join(search_args)}&_sacat=176984&LH_BIN=1&_sop=15&LH_PrefLoc=2&rt=nc&LH_Sold=1" target="_cd_ebaysolditems_{"_".join(search_args)}">eBay (Sold Items)</a><br />\n')
 		f.write(f'<a href="https://www.google.com/search?q={"%20".join(search_args)}%20cd%20cover&-site:ebay.com&tbs=isz:l&hl=en-US&sa=X&biw=1865&bih=970&udm=2" target="_cd_googleimage_{"_".join(search_args)}">Google Large Image Search</a><br />\n')
 		f.write(f'<a href="https://musicbrainz.org/search?query={"%20".join(search_args)}&type=release&method=indexed" target="_cd_musicbrainz_{"_".join(search_args)}">MusicBrainz</a><br />\n')
-
+		f.write(f'<a href="https://www.vinted.com/catalog?search_text={"%20".join(strip_season_designation(search_args))}%20cd&order=price_low_to_high" target="_cd_vinted_{"_".join(search_args)}">Vinted</a><br />\n')
 
 	style_link_list = [
 		'<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">',
@@ -95,7 +112,14 @@ def create_link_page(link_page_path:str, search_args:list[str], background_image
 	with open(link_page_path, 'w') as f:
 		f.write(f'<html>\n<head>\n')
 		f.write(f'<title>{page_title}</title>\n{style_link}\n')
-		f.write(f'<style>.primaryLink{{font-size:20px;}}\na:link, a:visited, a:hover, a:active {{color: {LINK_COLOR};}}</style>\n')
+		inline_css = f'''
+			.primaryLink{{font-size:20px;}}
+			a:link, a:visited, a:hover, a:active {{color: {LINK_COLOR};}}
+			.down-7 {{ position: relative; top: 7px; }}
+			.side-by-side-container {{ display: flex; gap: 8px; /* Adds space between the two elements */ }}
+		'''
+		
+		f.write(f'<style>\n{inline_css}\n</style>\n')
 
 		if background_image:
 			f.write(f'<link rel="stylesheet" href="file:///{LINK_PAGE_CSS.replace("\\", "/")}" />\n')

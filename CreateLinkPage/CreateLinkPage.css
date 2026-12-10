@@ -1,3 +1,14 @@
+
+
+/* CreateLinkPage.css 
+
+2026-12-01
+WARNING: CreateLinkPage.py does not reference this file, so changes here will not be reflected in the output HTML.
+
+*/
+
+
+
 .background-container {
     /* 1. Establish a relative positioning context for the pseudo-element */
     position: relative;
@@ -38,4 +49,13 @@
     text-shadow: 2px 2px 4px #000000;
     */
 
+}
+
+.side-by-side-container {
+    display: flex;
+    gap: 16px; /* Adds space between the two elements */
+}
+
+.side-by-side-box {
+    flex: 1; /* Optional: makes both elements equal width */
 }

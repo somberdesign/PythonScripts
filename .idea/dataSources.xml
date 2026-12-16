@@ -16,5 +16,12 @@
       <jdbc-url>jdbc:sqlite://bombcyclone/AgnesNutter/Data/SeriesManager/titles.db</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="titles.db" uuid="dd83b5d7-be24-4923-a920-cd0884e4616a">
+      <driver-ref>sqlite.xerial</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
+      <jdbc-url>jdbc:sqlite:H:\Data\SeriesManager\titles.db</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>

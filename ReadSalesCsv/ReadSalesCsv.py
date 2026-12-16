@@ -2,6 +2,7 @@
 
 # COL_FLAGS must be one of the following:
 # ..doNotMatch - don't look for a match in Movielist.txt and don't report as an error
+# .. vinted - item sold on vinted.com and not ebay (2026-11)
 
 
 import csv
@@ -21,10 +22,11 @@ COL_PAYPALFEE = 2
 COL_POSTAGE = 3
 COL_OTHERCOSTS = 4
 COL_DESCRIPTION = 5
-COL_PURCHASEPRICEOFFSET = 6
-COL_ITEMPROFIT = 7
-COL_MOVIELISTKEY = 8
-COL_FLAGS = 9
+COL_PURCHASEPRICEOFFSET = 6 # accurate beginning in 2018
+COL_ITEMPROFIT = 7 # this is correct on all sheets
+COL_MOVIELISTKEY = 8 # this is never really used
+COL_FLAGS = 9 # this was implemented in 2018. column is blank before that year.
+COL_GROUP_ID = 10 # implemented in 2023
 
 
 def MakeFlagString(flags):
@@ -71,6 +73,10 @@ for file in files:
 				date = row[COL_DATE]
 				movieListKey = row[COL_MOVIELISTKEY] if len(row) > COL_MOVIELISTKEY else ''
 				flags = row[COL_FLAGS].split() if len(row) > COL_FLAGS else []
+
+				# 2026-12-15 - ignore vinted sales
+				if 'vinted' in flags:
+					continue
 
 				# can't convert payment received to float
 				if amount is None:

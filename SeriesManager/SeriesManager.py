@@ -249,9 +249,11 @@ Log_Message('Executing Series Manager')
 with data.SeriesManager_Data() as oData:
 
 	# only include movies if enough time has passed since the last movie selection
-	delta = date.today() - oData.get_last_movie_selection_date().date()
+	last_transition = oData.get_last_movie_transition_date()
+	last_transition_date = last_transition.date() if last_transition is not None else date.today() - timedelta(days=100)
+	delta = date.today() - last_transition_date
 	global_include_movies =  {
-		'next_date_todisplay': oData.get_last_movie_selection_date().date() + timedelta(days=MIN_DAYS_BETWEEN_MOVIE_SELECTION),
+		'next_date_todisplay': last_transition_date + timedelta(days=MIN_DAYS_BETWEEN_MOVIE_SELECTION),
 		'is_display_movies': delta.days >= MIN_DAYS_BETWEEN_MOVIE_SELECTION
 	}
 

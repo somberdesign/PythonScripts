@@ -14,6 +14,10 @@ class SeriesManager_Data(object):
 	TITLE_TYPE_SERIES = 1
 	TITLE_TYPE_MOVIE = 2
 
+	# from table Statuses
+	STATUS_ACTIVE = 1
+	STATUS_INACTIVE = 2
+
 	SQL_GETINACTIVETITLES = """
 		SELECT 
 			t.title
@@ -28,12 +32,21 @@ class SeriesManager_Data(object):
 		WHERE t.is_active = 0
 	"""
 
+	SQL_GET_LAST_MOVIE_TRANSITION_DATE = f"""
+		SELECT MAX(st.transition_date)
+		FROM
+			status_transition st
+			INNER JOIN Titles t on st.title_id = t.id
+		WHERE t.title_type_id = {TITLE_TYPE_MOVIE} AND st.transition_to = {STATUS_INACTIVE};
+	"""
+
 	SQL_GET_LAST_MOVIE_USE_DATE = f"""
 		SELECT MAX(u.date_used) AS most_recent_date
 		FROM Uses u
 		LEFT JOIN Titles t ON u.title_id = t.id
 		WHERE t.title_type_id = {TITLE_TYPE_MOVIE};
 	"""
+
 
 	SQL_GETTITLES = """
 		SELECT 
@@ -51,6 +64,7 @@ class SeriesManager_Data(object):
 	SQL_INSERTTITLE = "insert into Titles (title, is_active, multiplier, title_type_id) VALUES(?, 1, ?, ?)"
 	SQL_INSERTUSE = "INSERT INTO Uses (title_id, date_used) VALUES({0}, '{1}')"
 	SQL_TITLEEXISTS = "SELECT CASE WHEN COUNT(*) = 1 THEN 1 ELSE 0 END titleExists FROM titles WHERE LOWER(title) = ?"
+	SQL_TRANSITION_STATUS = "INSERT INTO status_transition('{0}', {1}, '{2}')"
 	SQL_UPDATETITLE_SETISACTIVE = "UPDATE Titles SET is_active = {1} WHERE LOWER(title) = '{0}'"
 
 	def __enter__(self):
@@ -106,6 +120,13 @@ class SeriesManager_Data(object):
 
 		return datetime.datetime.strptime(resultRow[0], "%Y-%m-%d %H:%M:%S") if resultRow and resultRow[0] else None
 
+	def get_last_movie_transition_date(self) -> datetime.datetime:
+		sql = SeriesManager_Data.SQL_GET_LAST_MOVIE_TRANSITION_DATE
+		with contextlib.closing(self.conn.cursor()) as cur:
+			resultRow = cur.execute(sql).fetchone()
+
+		return datetime.datetime.strptime(resultRow[0], "%Y-%m-%d") if resultRow and resultRow[0] else None
+
 	def InsertUse(self, titleId):
 		sql = SeriesManager_Data.SQL_INSERTUSE.format(titleId, datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 		with contextlib.closing(self.conn.cursor()) as cur:
@@ -136,7 +157,23 @@ class SeriesManager_Data(object):
 		
 	def ScrubString(self, instring):
 		return instring.replace("'", "''")
-		
+
+	def TransitionToActive(self, title_id):
+		with contextlib.closing(self.conn.cursor()) as cur:
+			try:
+				cur.execute(SeriesManager_Data.SQL_TRANSITION_STATUS.format(title_id, self.STATUS_ACTIVE, datetime.date.today().isoformat()))
+			except Exception as ex:
+				self.Log_Message(f'Exception in TransitionToActive({title_id}): {ex}')
+		return
+
+	def TransitionToInactive(self, title_id):
+		with contextlib.closing(self.conn.cursor()) as cur:
+			try:
+				cur.execute(SeriesManager_Data.SQL_TRANSITION_STATUS.format(title_id, self.STATUS_INACTIVE, datetime.date.today().isoformat()))
+			except Exception as ex:
+				self.Log_Message(f'Exception in TransitionToInactive({title_id}): {ex}')
+		return
+
 	def Log_Message(self, message:str):
 		with open(self.LOGFILE, 'a') as file:
 			file.write(f'{datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")} - {message}\n')

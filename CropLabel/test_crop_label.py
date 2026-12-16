@@ -1,13 +1,30 @@
+import io
 import os
+import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from unittest.mock import patch
 
 import pymupdf
 
-from CropLabel import convert_to_4x6
+from CropLabel import convert_to_4x6, print_pdf_sumatra
 
 
 class CropLabelTests(unittest.TestCase):
+    def test_sumatra_print_failure_reports_saved_pdf(self):
+        error = subprocess.CalledProcessError(1, ["SumatraPDF"])
+        stderr = io.StringIO()
+        with patch("CropLabel.os.path.exists", return_value=True), \
+             patch("CropLabel.subprocess.run", side_effect=error), \
+             redirect_stderr(stderr):
+            result = print_pdf_sumatra("label.pdf", "iDPRT SP410", "SumatraPDF.exe")
+
+        self.assertFalse(result)
+        self.assertIn("label.pdf", stderr.getvalue())
+        self.assertIn("iDPRT SP410", stderr.getvalue())
+        self.assertIn("exit code 1", stderr.getvalue())
+
     def test_image_positions_are_cropped(self):
         for positions in (
             [(36, 90, 324, 522)],

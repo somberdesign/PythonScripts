@@ -56,15 +56,25 @@ def print_pdf_sumatra(pdf_path, printer_name, sumatra_path=r"C:\Users\rgw3\AppDa
     """Optional: Silently prints the 4x6 PDF to a specific Windows thermal printer."""
 
     if not os.path.exists(sumatra_path):
-        print(f"SumatraPDF not found at {sumatra_path}. Open {pdf_path} manually to print.")
-        return
-    subprocess.run([
-        sumatra_path,
-        "-print-to", printer_name,
-        "-print-settings", "noscale,portrait",
-        "-silent",
-        pdf_path
-    ], check=True)
+        print(f"SumatraPDF not found at {sumatra_path}. Open {pdf_path} manually to print.", file=sys.stderr)
+        return False
+    try:
+        subprocess.run([
+            sumatra_path,
+            "-print-to", printer_name,
+            "-print-settings", "noscale,portrait",
+            "-silent",
+            pdf_path
+        ], check=True)
+    except subprocess.CalledProcessError as error:
+        print(
+            f"SumatraPDF failed to print to {printer_name} (exit code {error.returncode}). "
+            f"The PDF is still available at {pdf_path}; verify the printer name and status, "
+            "or print it manually.",
+            file=sys.stderr
+        )
+        return False
+    return True
 
 if __name__ == "__main__":
     # Example usage: python crop_label.py vinted_label.pdf

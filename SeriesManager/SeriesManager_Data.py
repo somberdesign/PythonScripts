@@ -61,10 +61,11 @@ class SeriesManager_Data(object):
 			LEFT JOIN (SELECT title_id, MAX(datetime(date_used)) last_date_viewed FROM uses GROUP BY title_id) use_date ON t.id = use_date.title_id
 		WHERE t.is_active = 1
 	"""
+	SQL_GET_TITLE_BY_TITLENAME = "SELECT id, title, is_active, multiplier, title_type_id FROM Titles WHERE LOWER(title) = '{0}'"
 	SQL_INSERTTITLE = "insert into Titles (title, is_active, multiplier, title_type_id) VALUES(?, 1, ?, ?)"
 	SQL_INSERTUSE = "INSERT INTO Uses (title_id, date_used) VALUES({0}, '{1}')"
 	SQL_TITLEEXISTS = "SELECT CASE WHEN COUNT(*) = 1 THEN 1 ELSE 0 END titleExists FROM titles WHERE LOWER(title) = ?"
-	SQL_TRANSITION_STATUS = "INSERT INTO status_transition('{0}', {1}, '{2}')"
+	SQL_TRANSITION_STATUS = "INSERT INTO status_transition (title_id, transition_to, transition_date) VALUES ({0}, {1}, '{2}')"
 	SQL_UPDATETITLE_SETISACTIVE = "UPDATE Titles SET is_active = {1} WHERE LOWER(title) = '{0}'"
 
 	def __enter__(self):
@@ -113,6 +114,13 @@ class SeriesManager_Data(object):
 
 		return allRecordRows
 
+	def GetTitleByTitleName(self, titleName):
+		sql = SeriesManager_Data.SQL_GET_TITLE_BY_TITLENAME.format(titleName.lower())
+		with contextlib.closing(self.conn.cursor()) as cur:
+			resultRow = cur.execute(sql).fetchone()
+
+		return resultRow
+
 	def get_last_movie_selection_date(self) -> datetime.datetime:
 		sql = SeriesManager_Data.SQL_GET_LAST_MOVIE_USE_DATE
 		with contextlib.closing(self.conn.cursor()) as cur:
@@ -147,10 +155,17 @@ class SeriesManager_Data(object):
 		return True if resultRow[0] == 1 else False
 
 	def SetTitleIsActive(self, title, isActive):
+
 		title = self.ScrubString(title)
+		title_row = self.GetTitleByTitleName(title)
+		title_id = title_row[0]
+		title_status = self.STATUS_ACTIVE if isActive else self.STATUS_INACTIVE
+		transition_sql = SeriesManager_Data.SQL_TRANSITION_STATUS.format(title_id, title_status, datetime.date.today().isoformat())
+
 		with contextlib.closing(self.conn.cursor()) as cur:
 			try:
 				cur.execute(SeriesManager_Data.SQL_UPDATETITLE_SETISACTIVE.format(title.lower(), isActive))
+				cur.execute(transition_sql)
 			except Exception as ex:
 				self.Log_Message(f'Exception in SetTitleIsActive({title}, {isActive}): {ex}')
 		return

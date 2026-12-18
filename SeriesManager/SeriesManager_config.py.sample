@@ -4,3 +4,6 @@
 DB_PATH = r'\\bombcyclone\AgnesNutter\Data\SeriesManager\titles.db'
 
 LOGFILE = r'C:\logs\SeriesManager.log'
+
+# don't consider movies unless the last one was viewed at least this many days ago
+MIN_DAYS_BETWEEN_MOVIE_SELECTION = 3

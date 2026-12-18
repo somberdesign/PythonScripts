@@ -1,9 +1,7 @@
 
 import random, math, FreeSimpleGUI as sg, SeriesManager_Data as data, contextlib
-from tkinter import *
 from datetime import datetime, date, timedelta
-import os
-from SeriesManager_config import LOGFILE
+from SeriesManager_config import LOGFILE, MIN_DAYS_BETWEEN_MOVIE_SELECTION
 
 FONT_LABEL = ("Helvetica", 10, "bold")
 KEY_LISTBOX_ACTIVETITLES = "__ACTIVETITLES__"
@@ -14,7 +12,6 @@ KEY_ADD_IS_MOVIE = "__ADDITEM_IS_MOVIE__"
 KEY_ADD_MULTIPLIER = "__ADDITEM_MULTIPLIER__"
 LASTVIEWEDDATE_DISPLAY_COLUMN_WIDTH = 10
 MAX_MULTIPLIER_SLIDER_VALUE = 500
-MIN_DAYS_BETWEEN_MOVIE_SELECTION = 5 # don't consider movies unless the last one was viewed at least this many days ago
 
 # from table Title_types
 TITLE_TYPE_SERIES = 1

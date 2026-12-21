@@ -52,6 +52,8 @@ def check_paths() -> bool:
 
 def create_link_page(link_page_path:str, search_args:list[str], background_image:str, search_type:str='dvd') -> bool:
 
+	BOMBCYCLONE_DOMAIN = '192.168.1.196'
+
 	def get_comic_book_content():
 		"""
 			0. Link Text
@@ -123,14 +125,14 @@ def create_link_page(link_page_path:str, search_args:list[str], background_image
 
 		if background_image:
 			f.write(f'<link rel="stylesheet" href="file:///{LINK_PAGE_CSS.replace("\\", "/")}" />\n')
-			f.write(f'<style>\n.background-container::before {{ background-image: url(http://bombcyclone:8123/{background_image}); }}\na:link, a:visited, a:hover, a:active {{ color: {LINK_COLOR}; }}\n</style>\n')
+			f.write(f'<style>\n.background-container::before {{ background-image: url(http://{BOMBCYCLONE_DOMAIN}:8123/{background_image}); }}\na:link, a:visited, a:hover, a:active {{ color: {LINK_COLOR}; }}\n</style>\n')
 
 		f.write(f'</head>\n<body>\n')
 
 		f.write(f'<div class="background-container">\n')
 		f.write(f'<div class="content">\n')
 		f.write(f'<h1>{page_title}</h1> <h2 style="font-style: italic;">{" ".join(search_args)}</h2>\n')
-		f.write(f'<a href="http://bombcyclone:746/?search={"%20".join(search_args)}" target="_everything_{"_".join(search_args)}" style="padding:0px 0px 15px 0px;">Bombcyclone: Everything</a>\n')
+		f.write(f'<a href="http://{BOMBCYCLONE_DOMAIN}:746/?search={"%20".join(search_args)}" target="_everything_{"_".join(search_args)}" style="padding:0px 0px 15px 0px;">Bombcyclone: Everything</a>\n')
 
 		f.write('<div>\n')
 

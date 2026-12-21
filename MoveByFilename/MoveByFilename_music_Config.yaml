@@ -30,34 +30,34 @@ soundtrackWords:
 
 # destination directories
 destinationMap:
-  the: \\bombcyclone\AgnesNutter\Media\Music\Albums\the
-  '0': \\bombcyclone\AgnesNutter\Media\Music\Albums\0
-  a: \\bombcyclone\AgnesNutter\Media\Music\Albums\a
-  b: \\bombcyclone\AgnesNutter\Media\Music\Albums\b
-  c: \\bombcyclone\AgnesNutter\Media\Music\Albums\c
-  d: \\bombcyclone\AgnesNutter\Media\Music\Albums\d
-  e: \\bombcyclone\AgnesNutter\Media\Music\Albums\e
-  f: \\bombcyclone\AgnesNutter\Media\Music\Albums\f
-  g: \\bombcyclone\AgnesNutter\Media\Music\Albums\g
-  h: \\bombcyclone\AgnesNutter\Media\Music\Albums\h
-  i: \\bombcyclone\AgnesNutter\Media\Music\Albums\i
-  j: \\bombcyclone\AgnesNutter\Media\Music\Albums\j
-  k: \\bombcyclone\AgnesNutter\Media\Music\Albums\k
-  l: \\bombcyclone\AgnesNutter\Media\Music\Albums\l
-  m: \\bombcyclone\AgnesNutter\Media\Music\Albums\m
-  n: \\bombcyclone\AgnesNutter\Media\Music\Albums\n
-  o: \\bombcyclone\AgnesNutter\Media\Music\Albums\o
-  p: \\bombcyclone\AgnesNutter\Media\Music\Albums\p
-  q: \\bombcyclone\AgnesNutter\Media\Music\Albums\q
-  r: \\bombcyclone\AgnesNutter\Media\Music\Albums\r
-  s: \\bombcyclone\AgnesNutter\Media\Music\Albums\s
-  t: \\bombcyclone\AgnesNutter\Media\Music\Albums\t
-  u: \\bombcyclone\AgnesNutter\Media\Music\Albums\u
-  v: \\bombcyclone\AgnesNutter\Media\Music\Albums\v
-  w: \\bombcyclone\AgnesNutter\Media\Music\Albums\w
-  x: \\bombcyclone\AgnesNutter\Media\Music\Albums\x
-  y: \\bombcyclone\AgnesNutter\Media\Music\Albums\y
-  z: \\bombcyclone\AgnesNutter\Media\Music\Albums\z
+  the: \\192.168.1.196\AgnesNutter\Media\Music\Albums\the
+  '0': \\192.168.1.196\AgnesNutter\Media\Music\Albums\0
+  a: \\192.168.1.196\AgnesNutter\Media\Music\Albums\a
+  b: \\192.168.1.196\AgnesNutter\Media\Music\Albums\b
+  c: \\192.168.1.196\AgnesNutter\Media\Music\Albums\c
+  d: \\192.168.1.196\AgnesNutter\Media\Music\Albums\d
+  e: \\192.168.1.196\AgnesNutter\Media\Music\Albums\e
+  f: \\192.168.1.196\AgnesNutter\Media\Music\Albums\f
+  g: \\192.168.1.196\AgnesNutter\Media\Music\Albums\g
+  h: \\192.168.1.196\AgnesNutter\Media\Music\Albums\h
+  i: \\192.168.1.196\AgnesNutter\Media\Music\Albums\i
+  j: \\192.168.1.196\AgnesNutter\Media\Music\Albums\j
+  k: \\192.168.1.196\AgnesNutter\Media\Music\Albums\k
+  l: \\192.168.1.196\AgnesNutter\Media\Music\Albums\l
+  m: \\192.168.1.196\AgnesNutter\Media\Music\Albums\m
+  n: \\192.168.1.196\AgnesNutter\Media\Music\Albums\n
+  o: \\192.168.1.196\AgnesNutter\Media\Music\Albums\o
+  p: \\192.168.1.196\AgnesNutter\Media\Music\Albums\p
+  q: \\192.168.1.196\AgnesNutter\Media\Music\Albums\q
+  r: \\192.168.1.196\AgnesNutter\Media\Music\Albums\r
+  s: \\192.168.1.196\AgnesNutter\Media\Music\Albums\s
+  t: \\192.168.1.196\AgnesNutter\Media\Music\Albums\t
+  u: \\192.168.1.196\AgnesNutter\Media\Music\Albums\u
+  v: \\192.168.1.196\AgnesNutter\Media\Music\Albums\v
+  w: \\192.168.1.196\AgnesNutter\Media\Music\Albums\w
+  x: \\192.168.1.196\AgnesNutter\Media\Music\Albums\x
+  y: \\192.168.1.196\AgnesNutter\Media\Music\Albums\y
+  z: \\192.168.1.196\AgnesNutter\Media\Music\Albums\z
 
 # exceptions to the rule
 ruleExceptions:

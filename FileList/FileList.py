@@ -76,6 +76,11 @@ def GetSmartFiles(dirName):
 		REMOVE_STRINGS_CASE_SENSITIVE = ['SCREENER']
 		workstring = inString
 
+		# 2026-12-21 - ignore everything after '{'.
+		# this is a plex provider id (All Creatures Great and Small (2020) {tvdb-378982}), not for human consumption
+		if '{' in workstring:
+			workstring = workstring[:workstring.index('{')].strip()
+
 		for s in REMOVE_STRINGS_CASE_SENSITIVE:
 			findme = '_' + s
 			if findme in workstring:

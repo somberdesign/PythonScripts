@@ -28,6 +28,11 @@ COL_MOVIELISTKEY = 8 # this is never really used
 COL_FLAGS = 9 # this was implemented in 2018. column is blank before that year.
 COL_GROUP_ID = 10 # implemented in 2023
 
+# amount to add (by sales year) to purchase price of vinted items to approximate the equivalent ebay price
+VINTED_PRICE_OFFSETS = {
+	"2026": 6.25
+}
+
 
 def MakeFlagString(flags):
 	returnVal = '['
@@ -76,7 +81,10 @@ for file in files:
 
 				# 2026-12-15 - ignore vinted sales
 				if 'vinted' in flags:
-					continue
+					if date[-4:] in VINTED_PRICE_OFFSETS:
+						amount += VINTED_PRICE_OFFSETS[date[-4:]]
+					else:
+						errorList.append(f'["Missing vinted price offset", "{file}", "{row[COL_DATE]}", "{row[COL_PAYMENTRECEIVED]}"]')
 
 				# can't convert payment received to float
 				if amount is None:
